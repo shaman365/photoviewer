@@ -60,6 +60,12 @@ public class PhotoActivity extends Activity {
 
         setContentView(getApplication().getResources().getIdentifier("activity_photo", "layout", getApplication().getPackageName()));
 
+        if (mArgs == null) {
+            Toast.makeText(this, "No image data provided.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+        
         // Load the Views
         findViews();
 
@@ -252,6 +258,7 @@ public class PhotoActivity extends Activity {
         if (mTempImage != null) {
             mTempImage.delete();
         }
+        mArgs = null;
         super.onDestroy();
     }
 

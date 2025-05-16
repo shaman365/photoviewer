@@ -35,19 +35,7 @@ public class PhotoViewer extends CordovaPlugin {
         if (action.equals("show")) {
             this.args = args;
             this.callbackContext = callbackContext;
-            if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (cordova.hasPermission(READ_IMAGES)) {
-                    this.launchActivity();
-                } else {
-                    this.getPermission();
-                }
-            } else {
-                if (cordova.hasPermission(READ) && cordova.hasPermission(WRITE)) {
-                    this.launchActivity();
-                } else {
-                    this.getPermission();
-                }
-            }
+            this.launchActivity();
             return true;
         }
         return false;
@@ -63,6 +51,11 @@ public class PhotoViewer extends CordovaPlugin {
 
     //
     protected void launchActivity() throws JSONException {
+         if (this.args == null) {
+            this.callbackContext.error("No image data provided.");
+            return;
+        }
+        
         Intent i = new Intent(this.cordova.getActivity(), com.sarriaroman.PhotoViewer.PhotoActivity.class);
         PhotoActivity.mArgs = this.args;
 
